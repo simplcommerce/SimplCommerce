@@ -15,7 +15,7 @@ namespace SimplCommerce.Module.Checkouts.Areas.Checkouts.ViewModels
 
         [Required(ErrorMessage = "Phone number is required")]
         [Phone(ErrorMessage = "Please enter a valid phone number")]
-        [StringLength(20, MinimumLength = 10, ErrorMessage = "Phone number must be between 10 and 20 characters")]
+        [StringLength(15, MinimumLength = 10, ErrorMessage = "Phone number must be between 10 and 15 characters")]
         public string Phone { get; set; }
 
         public string AddressLine1 { get; set; }
