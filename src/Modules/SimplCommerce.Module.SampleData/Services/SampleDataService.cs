@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using SimplCommerce.Infrastructure;
 using SimplCommerce.Module.SampleData.Data;
@@ -24,7 +26,14 @@ namespace SimplCommerce.Module.SampleData.Services
             var usePostgres = _sqlRepository.GetDbConnectionType() == "Npgsql.NpgsqlConnection";
             var useSQLite = _sqlRepository.GetDbConnectionType() == "Microsoft.Data.Sqlite.SqliteConnection";
             var useMySql = _sqlRepository.GetDbConnectionType().Contains("MySql", System.StringComparison.InvariantCultureIgnoreCase);
-            var sampleContentFolder = Path.Combine(GlobalConfiguration.ContentRootPath, "Modules", "SimplCommerce.Module.SampleData", "SampleContent", model.Industry);
+            var sampleContentRoot = Path.Combine(GlobalConfiguration.ContentRootPath, "Modules", "SimplCommerce.Module.SampleData", "SampleContent");
+            var industry = new DirectoryInfo(sampleContentRoot).GetDirectories().FirstOrDefault(x => x.Name == model.Industry);
+            if (industry == null)
+            {
+                throw new ArgumentException("Unknown industry", nameof(model));
+            }
+
+            var sampleContentFolder = industry.FullName;
 
             var filePath = 
                 usePostgres ? Path.Combine(sampleContentFolder, "ResetToSampleData_Postgres.sql") :
